@@ -1,0 +1,149 @@
+****************************************
+Report : timing
+	-path_type full
+	-delay_type min
+	-input_pins
+	-nets
+	-max_paths 1
+	-group inputs
+	-transition_time
+	-capacitance
+	-sort_by slack
+Design : flash_attention_top
+Version: U-2022.12-SP5
+Date   : Tue May 12 13:44:13 2026
+****************************************
+
+
+  Startpoint: start (input port clocked by CLK)
+  Endpoint: i_cnt_regx3x (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: inputs
+  Path Type: min
+
+  Point                                  Fanout    Cap      Trans       Incr       Path
+  ----------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                      0.00       0.00       0.00
+  clock network delay (ideal)                                           0.00       0.00
+  input external delay                                                  0.08       0.08 r
+  start (in)                                                 0.01       0.00 $     0.08 r
+  start (net)                               1     0.00 
+  U37736/A2 (ND2RTND0BWP7D5T16P96CPD)                        0.00       0.00 *     0.08 r
+  U37736/ZN (ND2RTND0BWP7D5T16P96CPD)                        0.00       0.03 *     0.11 f
+  n22816 (net)                              5     0.00 
+  U48975/A1 (INR2D0BWP7D5T16P96CPD)                          0.00       0.00 *     0.11 f
+  U48975/ZN (INR2D0BWP7D5T16P96CPD)                          0.00       0.02 *     0.13 f
+  n11292 (net)                              1     0.00 
+  i_cnt_regx3x/D (DFCNQD0BWP7D5T16P96CPD)                    0.00       0.00 *     0.13 f
+  data arrival time                                                                0.13
+
+  clock CLK (rise edge)                                      0.00       0.00       0.00
+  clock network delay (ideal)                                           0.00       0.00
+  clock reconvergence pessimism                                         0.00       0.00
+  clock uncertainty                                                     0.10       0.10
+  i_cnt_regx3x/CP (DFCNQD0BWP7D5T16P96CPD)                                         0.10 r
+  library hold time                                                     0.01 *     0.11
+  data required time                                                               0.11
+  ----------------------------------------------------------------------------------------
+  data required time                                                               0.11
+  data arrival time                                                               -0.13
+  ----------------------------------------------------------------------------------------
+  slack (MET)                                                                      0.02
+
+
+1
+****************************************
+Report : timing
+	-path_type full
+	-delay_type min
+	-input_pins
+	-nets
+	-max_paths 1
+	-group output
+	-transition_time
+	-capacitance
+	-sort_by slack
+Design : flash_attention_top
+Version: U-2022.12-SP5
+Date   : Tue May 12 13:44:13 2026
+****************************************
+
+
+  Startpoint: done_reg (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: done (output port clocked by CLK)
+  Path Group: output
+  Path Type: min
+
+  Point                               Fanout    Cap      Trans       Incr       Path
+  -------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00       0.00
+  clock network delay (ideal)                                        0.00       0.00
+  done_reg/CP (DFCNQD0BWP7D5T16P96CPD)                    0.00       0.00       0.00 r
+  done_reg/Q (DFCNQD0BWP7D5T16P96CPD)                     0.00       0.06 *     0.06 r
+  done (net)                             1     0.00 
+  done (out)                                              0.00       0.00 *     0.06 r
+  data arrival time                                                             0.06
+
+  clock CLK (rise edge)                                   0.00       0.00       0.00
+  clock network delay (ideal)                                        0.00       0.00
+  clock reconvergence pessimism                                      0.00       0.00
+  clock uncertainty                                                  0.10       0.10
+  output external delay                                             -0.12      -0.02
+  data required time                                                           -0.02
+  -------------------------------------------------------------------------------------
+  data required time                                                           -0.02
+  data arrival time                                                            -0.06
+  -------------------------------------------------------------------------------------
+  slack (MET)                                                                   0.08
+
+
+1
+****************************************
+Report : timing
+	-path_type full
+	-delay_type min
+	-input_pins
+	-nets
+	-max_paths 1
+	-group reg2reg
+	-transition_time
+	-capacitance
+	-sort_by slack
+Design : flash_attention_top
+Version: U-2022.12-SP5
+Date   : Tue May 12 13:44:13 2026
+****************************************
+
+
+  Startpoint: div_quot_regx3xx0xx1x (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: O_norm_regx3xx0xx1x (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: reg2reg
+  Path Type: min
+
+  Point                                            Fanout    Cap      Trans       Incr       Path
+  --------------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                                0.00       0.00       0.00
+  clock network delay (ideal)                                                     0.00       0.00
+  div_quot_regx3xx0xx1x/CP (DFCNQD0BWP7D5T16P96CPD)                    0.00       0.00       0.00 r
+  div_quot_regx3xx0xx1x/Q (DFCNQD0BWP7D5T16P96CPD)                     0.00       0.05 *     0.05 r
+  div_quot[3][0][1] (net)                             2     0.00 
+  U49535/A1 (OAI31RTND0BWP7D5T16P96CPD)                                0.00       0.00 *     0.05 r
+  U49535/ZN (OAI31RTND0BWP7D5T16P96CPD)                                0.00       0.02 *     0.07 f
+  n3120 (net)                                         1     0.00 
+  O_norm_regx3xx0xx1x/D (DFQD0BWP7D5T16P96CPD)                         0.00       0.00 *     0.07 f
+  data arrival time                                                                          0.07
+
+  clock CLK (rise edge)                                                0.00       0.00       0.00
+  clock network delay (ideal)                                                     0.00       0.00
+  clock reconvergence pessimism                                                   0.00       0.00
+  clock uncertainty                                                               0.10       0.10
+  O_norm_regx3xx0xx1x/CP (DFQD0BWP7D5T16P96CPD)                                              0.10 r
+  library hold time                                                               0.01 *     0.11
+  data required time                                                                         0.11
+  --------------------------------------------------------------------------------------------------
+  data required time                                                                         0.11
+  data arrival time                                                                         -0.07
+  --------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                          -0.04
+
+
+1

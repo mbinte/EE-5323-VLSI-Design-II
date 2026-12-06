@@ -1,0 +1,109 @@
+ 
+****************************************
+Report : qor
+Design : flash_attention_top
+Version: U-2022.12-SP5
+Date   : Tue May 12 15:08:53 2026
+****************************************
+
+
+  Timing Path Group 'reg2reg'
+  -----------------------------------
+  Levels of Logic:             172.00
+  Critical Path Length:          3.08
+  Critical Path Slack:           0.00
+  Critical Path Clk Period:      3.20
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:         -0.04
+  Total Hold Violation:       -185.92
+  No. of Hold Violations:     7337.00
+  -----------------------------------
+
+  Timing Path Group 'inputs'
+  -----------------------------------
+  Levels of Logic:               6.00
+  Critical Path Length:          0.17
+  Critical Path Slack:           2.84
+  Critical Path Clk Period:      3.20
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+  Timing Path Group 'output'
+  -----------------------------------
+  Levels of Logic:              13.00
+  Critical Path Length:          0.36
+  Critical Path Slack:           2.62
+  Critical Path Clk Period:      3.20
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:          3
+  Hierarchical Port Count:       8472
+  Leaf Cell Count:             152242
+  Buf/Inv Cell Count:           18230
+  Buf Cell Count:                 680
+  Inv Cell Count:               17550
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:    144788
+  Sequential Cell Count:         7454
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:    40100.520595
+  Noncombinational Area:  6683.120554
+  Buf/Inv Area:           1802.787863
+  Total Buffer Area:           141.74
+  Total Inverter Area:        1661.05
+  Macro/Black Box Area:      0.000000
+  Net Area:                  0.000000
+  -----------------------------------
+  Cell Area:             46783.641148
+  Design Area:           46783.641148
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:        168353
+  Nets With Violations:             0
+  Max Trans Violations:             0
+  Max Cap Violations:               0
+  -----------------------------------
+
+
+  Hostname: cobi.ece.umn.edu
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    0.08
+  Logic Optimization:                  6.10
+  Mapping Optimization:              173.44
+  -----------------------------------------
+  Overall Compile Time:              384.37
+  Overall Compile Wall Clock Time:   386.53
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+
+  Design (Hold)  WNS: 0.04  TNS: 185.92  Number of Violating Paths: 7337
+
+  --------------------------------------------------------------------
+
+
+1

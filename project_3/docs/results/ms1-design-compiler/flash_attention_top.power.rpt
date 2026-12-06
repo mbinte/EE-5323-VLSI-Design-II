@@ -1,0 +1,49 @@
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+ 
+****************************************
+Report : power
+        -hier
+        -analysis_effort low
+        -verbose
+Design : flash_attention_top
+Version: U-2022.12-SP5
+Date   : Tue May 12 15:09:06 2026
+****************************************
+
+
+Library(s) Used:
+
+    tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c (File: /usr/local/dkits/N16/TUFP/sclib/tcbn16ffcllbwp7d5t16p96cpd_170a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcbn16ffcllbwp7d5t16p96cpd_100d/tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c.db)
+
+
+Operating Conditions: tt0p8v25c   Library: tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+Wire Load Model Mode: segmented
+
+Design        Wire Load Model            Library
+------------------------------------------------
+flash_attention_top    ZeroWireload      tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+matmul_unit_ROWS4_INNER4_COLS16_DATA_W16_ACC_W36_TRANSPOSE_B1 ZeroWireload tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+softmax_unit_Br4_Bc16_DATA_W16_ACC_W36 ZeroWireload tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+matmul_unit_ROWS4_INNER16_COLS4_DATA_W16_ACC_W36_TRANSPOSE_B1 ZeroWireload tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+
+
+Global Operating Voltage = 0.8  
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000pf
+    Time Units = 1ns
+    Dynamic Power Units = 1mW    (derived from V,C,T units)
+    Leakage Power Units = 1nW
+
+
+--------------------------------------------------------------------------------
+                                       Switch   Int      Leak     Total
+Hierarchy                              Power    Power    Power    Power    %
+--------------------------------------------------------------------------------
+flash_attention_top                    3.94e-02    5.255 4.30e+03    5.299 100.0
+  u_pv (matmul_unit_ROWS4_INNER16_COLS4_DATA_W16_ACC_W36_TRANSPOSE_B1) 5.78e-03    0.406  255.399    0.412   7.8
+  u_softmax (softmax_unit_Br4_Bc16_DATA_W16_ACC_W36)    0.000    0.000 1.10e+03 1.10e-03   0.0
+  u_qk (matmul_unit_ROWS4_INNER4_COLS16_DATA_W16_ACC_W36_TRANSPOSE_B1) 2.29e-02    1.610 1.39e+03    1.634  30.8
+1

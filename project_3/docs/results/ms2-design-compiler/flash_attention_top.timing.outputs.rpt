@@ -1,0 +1,292 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -input_pins
+        -nets
+        -max_paths 5
+        -transition_time
+        -capacitance
+Design : flash_attention_top
+Version: U-2022.12-SP5
+Date   : Tue May 12 10:05:19 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt0p8v25c   Library: tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+Wire Load Model Mode: segmented
+
+  Startpoint: xfer_cnt_regx1x
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: hbm_rd_addr[4]
+            (output port clocked by CLK)
+  Path Group: output
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  matmul_unit_ROWS4_INNER32_COLS4_DATA_W16_ACC_W36_TRANSPOSE_B1 ZeroWireload tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+  flash_attention_top ZeroWireload         tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+  matmul_unit_ROWS4_INNER4_COLS32_DATA_W16_ACC_W36_TRANSPOSE_B1 ZeroWireload tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                                     0.0000     0.0000
+  clock network delay (ideal)                                               0.0000     0.0000
+  xfer_cnt_regx1x/CP (DFCNQD0BWP7D5T16P96CPD)                     0.0000    0.0000 #   0.0000 r
+  xfer_cnt_regx1x/Q (DFCNQD0BWP7D5T16P96CPD)                      0.0306    0.0647     0.0647 r
+  xfer_cnt[1] (net)                             8       0.0036              0.0000     0.0647 r
+  U48924/A1 (ND2RTND0BWP7D5T16P96CPD)                             0.0306    0.0000     0.0647 r
+  U48924/ZN (ND2RTND0BWP7D5T16P96CPD)                             0.0290    0.0303     0.0951 f
+  n22829 (net)                                  4       0.0016              0.0000     0.0951 f
+  U35415/I (INVRTND0BWP7D5T16P96CPD)                              0.0290    0.0000     0.0951 f
+  U35415/ZN (INVRTND0BWP7D5T16P96CPD)                             0.0159    0.0197     0.1147 r
+  n60190 (net)                                  1       0.0013              0.0000     0.1147 r
+  DP_OP_1637J1_128_5631_U4/CI (FA1D0BWP7D5T16P96CPD)              0.0159    0.0000     0.1147 r
+  DP_OP_1637J1_128_5631_U4/CO (FA1D0BWP7D5T16P96CPD)              0.0170    0.0377     0.1525 r
+  DP_OP_1637J1_128_5631_n3 (net)                1       0.0013              0.0000     0.1525 r
+  DP_OP_1637J1_128_5631_U3/CI (FA1D0BWP7D5T16P96CPD)              0.0170    0.0000     0.1525 r
+  DP_OP_1637J1_128_5631_U3/CO (FA1D0BWP7D5T16P96CPD)              0.0170    0.0381     0.1906 r
+  DP_OP_1637J1_128_5631_n2 (net)                1       0.0013              0.0000     0.1906 r
+  DP_OP_1637J1_128_5631_U2/CI (FA1D0BWP7D5T16P96CPD)              0.0170    0.0000     0.1906 r
+  DP_OP_1637J1_128_5631_U2/S (FA1D0BWP7D5T16P96CPD)               0.0112    0.0568     0.2474 f
+  C1_DATA3_4 (net)                              1       0.0004              0.0000     0.2474 f
+  U48978/A2 (AOI22RTND0BWP7D5T16P96CPD)                           0.0112    0.0000     0.2474 f
+  U48978/ZN (AOI22RTND0BWP7D5T16P96CPD)                           0.0169    0.0152     0.2626 r
+  n22824 (net)                                  1       0.0004              0.0000     0.2626 r
+  U48980/A1 (AOI21RTND0BWP7D5T16P96CPD)                           0.0169    0.0000     0.2626 r
+  U48980/ZN (AOI21RTND0BWP7D5T16P96CPD)                           0.0355    0.0305     0.2931 f
+  hbm_rd_addr[4] (net)                          1       0.0021              0.0000     0.2931 f
+  hbm_rd_addr[4] (out)                                            0.0355    0.0000     0.2931 f
+  data arrival time                                                                    0.2931
+
+  clock CLK (rise edge)                                                     5.0000     5.0000
+  clock network delay (ideal)                                               0.0000     5.0000
+  clock uncertainty                                                        -0.1000     4.9000
+  output external delay                                                    -0.1200     4.7800
+  data required time                                                                   4.7800
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                   4.7800
+  data arrival time                                                                   -0.2931
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                          4.4869
+
+
+  Startpoint: xfer_cnt_regx1x
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: hbm_rd_addr[5]
+            (output port clocked by CLK)
+  Path Group: output
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  matmul_unit_ROWS4_INNER32_COLS4_DATA_W16_ACC_W36_TRANSPOSE_B1 ZeroWireload tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+  flash_attention_top ZeroWireload         tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+  matmul_unit_ROWS4_INNER4_COLS32_DATA_W16_ACC_W36_TRANSPOSE_B1 ZeroWireload tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                                     0.0000     0.0000
+  clock network delay (ideal)                                               0.0000     0.0000
+  xfer_cnt_regx1x/CP (DFCNQD0BWP7D5T16P96CPD)                     0.0000    0.0000 #   0.0000 r
+  xfer_cnt_regx1x/Q (DFCNQD0BWP7D5T16P96CPD)                      0.0306    0.0647     0.0647 r
+  xfer_cnt[1] (net)                             8       0.0036              0.0000     0.0647 r
+  U48924/A1 (ND2RTND0BWP7D5T16P96CPD)                             0.0306    0.0000     0.0647 r
+  U48924/ZN (ND2RTND0BWP7D5T16P96CPD)                             0.0290    0.0303     0.0951 f
+  n22829 (net)                                  4       0.0016              0.0000     0.0951 f
+  U35415/I (INVRTND0BWP7D5T16P96CPD)                              0.0290    0.0000     0.0951 f
+  U35415/ZN (INVRTND0BWP7D5T16P96CPD)                             0.0159    0.0197     0.1147 r
+  n60190 (net)                                  1       0.0013              0.0000     0.1147 r
+  DP_OP_1637J1_128_5631_U4/CI (FA1D0BWP7D5T16P96CPD)              0.0159    0.0000     0.1147 r
+  DP_OP_1637J1_128_5631_U4/CO (FA1D0BWP7D5T16P96CPD)              0.0170    0.0377     0.1525 r
+  DP_OP_1637J1_128_5631_n3 (net)                1       0.0013              0.0000     0.1525 r
+  DP_OP_1637J1_128_5631_U3/CI (FA1D0BWP7D5T16P96CPD)              0.0170    0.0000     0.1525 r
+  DP_OP_1637J1_128_5631_U3/CO (FA1D0BWP7D5T16P96CPD)              0.0170    0.0381     0.1906 r
+  DP_OP_1637J1_128_5631_n2 (net)                1       0.0013              0.0000     0.1906 r
+  DP_OP_1637J1_128_5631_U2/CI (FA1D0BWP7D5T16P96CPD)              0.0170    0.0000     0.1906 r
+  DP_OP_1637J1_128_5631_U2/CO (FA1D0BWP7D5T16P96CPD)              0.0100    0.0322     0.2228 r
+  DP_OP_1637J1_128_5631_n1 (net)                1       0.0004              0.0000     0.2228 r
+  U36267/B2 (IAO22RTND0BWP7D5T16P96CPD)                           0.0100    0.0000     0.2228 r
+  U36267/ZN (IAO22RTND0BWP7D5T16P96CPD)                           0.0171    0.0139     0.2367 f
+  n22808 (net)                                  1       0.0004              0.0000     0.2367 f
+  U36620/A1 (AOI21RTND0BWP7D5T16P96CPD)                           0.0171    0.0000     0.2367 f
+  U36620/ZN (AOI21RTND0BWP7D5T16P96CPD)                           0.0373    0.0286     0.2653 r
+  hbm_rd_addr[5] (net)                          1       0.0021              0.0000     0.2653 r
+  hbm_rd_addr[5] (out)                                            0.0373    0.0000     0.2653 r
+  data arrival time                                                                    0.2653
+
+  clock CLK (rise edge)                                                     5.0000     5.0000
+  clock network delay (ideal)                                               0.0000     5.0000
+  clock uncertainty                                                        -0.1000     4.9000
+  output external delay                                                    -0.1200     4.7800
+  data required time                                                                   4.7800
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                   4.7800
+  data arrival time                                                                   -0.2653
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                          4.5147
+
+
+  Startpoint: xfer_cnt_regx1x
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: hbm_rd_addr[3]
+            (output port clocked by CLK)
+  Path Group: output
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  matmul_unit_ROWS4_INNER32_COLS4_DATA_W16_ACC_W36_TRANSPOSE_B1 ZeroWireload tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+  flash_attention_top ZeroWireload         tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+  matmul_unit_ROWS4_INNER4_COLS32_DATA_W16_ACC_W36_TRANSPOSE_B1 ZeroWireload tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+
+  Point                                       Fanout       Cap     Trans      Incr       Path
+  ----------------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                                     0.0000     0.0000
+  clock network delay (ideal)                                               0.0000     0.0000
+  xfer_cnt_regx1x/CP (DFCNQD0BWP7D5T16P96CPD)                     0.0000    0.0000 #   0.0000 r
+  xfer_cnt_regx1x/Q (DFCNQD0BWP7D5T16P96CPD)                      0.0306    0.0647     0.0647 r
+  xfer_cnt[1] (net)                             8       0.0036              0.0000     0.0647 r
+  U48924/A1 (ND2RTND0BWP7D5T16P96CPD)                             0.0306    0.0000     0.0647 r
+  U48924/ZN (ND2RTND0BWP7D5T16P96CPD)                             0.0290    0.0303     0.0951 f
+  n22829 (net)                                  4       0.0016              0.0000     0.0951 f
+  U35415/I (INVRTND0BWP7D5T16P96CPD)                              0.0290    0.0000     0.0951 f
+  U35415/ZN (INVRTND0BWP7D5T16P96CPD)                             0.0159    0.0197     0.1147 r
+  n60190 (net)                                  1       0.0013              0.0000     0.1147 r
+  DP_OP_1637J1_128_5631_U4/CI (FA1D0BWP7D5T16P96CPD)              0.0159    0.0000     0.1147 r
+  DP_OP_1637J1_128_5631_U4/CO (FA1D0BWP7D5T16P96CPD)              0.0170    0.0377     0.1525 r
+  DP_OP_1637J1_128_5631_n3 (net)                1       0.0013              0.0000     0.1525 r
+  DP_OP_1637J1_128_5631_U3/CI (FA1D0BWP7D5T16P96CPD)              0.0170    0.0000     0.1525 r
+  DP_OP_1637J1_128_5631_U3/S (FA1D0BWP7D5T16P96CPD)               0.0111    0.0568     0.2093 f
+  C1_DATA3_3 (net)                              1       0.0004              0.0000     0.2093 f
+  U48953/A2 (AOI22RTND0BWP7D5T16P96CPD)                           0.0111    0.0000     0.2093 f
+  U48953/ZN (AOI22RTND0BWP7D5T16P96CPD)                           0.0163    0.0147     0.2240 r
+  n22786 (net)                                  1       0.0004              0.0000     0.2240 r
+  U48954/A1 (NR2RTND0BWP7D5T16P96CPD)                             0.0163    0.0000     0.2240 r
+  U48954/ZN (NR2RTND0BWP7D5T16P96CPD)                             0.0245    0.0214     0.2454 f
+  hbm_rd_addr[3] (net)                          1       0.0021              0.0000     0.2454 f
+  hbm_rd_addr[3] (out)                                            0.0245    0.0000     0.2454 f
+  data arrival time                                                                    0.2454
+
+  clock CLK (rise edge)                                                     5.0000     5.0000
+  clock network delay (ideal)                                               0.0000     5.0000
+  clock uncertainty                                                        -0.1000     4.9000
+  output external delay                                                    -0.1200     4.7800
+  data required time                                                                   4.7800
+  ----------------------------------------------------------------------------------------------
+  data required time                                                                   4.7800
+  data arrival time                                                                   -0.2454
+  ----------------------------------------------------------------------------------------------
+  slack (MET)                                                                          4.5346
+
+
+  Startpoint: state_regx1x
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: hbm_rd_addr[6]
+            (output port clocked by CLK)
+  Path Group: output
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  matmul_unit_ROWS4_INNER32_COLS4_DATA_W16_ACC_W36_TRANSPOSE_B1 ZeroWireload tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+  flash_attention_top ZeroWireload         tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+  matmul_unit_ROWS4_INNER4_COLS32_DATA_W16_ACC_W36_TRANSPOSE_B1 ZeroWireload tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+
+  Point                             Fanout       Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                           0.0000     0.0000
+  clock network delay (ideal)                                     0.0000     0.0000
+  state_regx1x/CP (DFCNQD0BWP7D5T16P96CPD)              0.0000    0.0000 #   0.0000 r
+  state_regx1x/Q (DFCNQD0BWP7D5T16P96CPD)               0.0140    0.0535     0.0535 r
+  state[1] (net)                      3       0.0012              0.0000     0.0535 r
+  U33285/I (INVRTND0BWP7D5T16P96CPD)                    0.0140    0.0000     0.0535 r
+  U33285/ZN (INVRTND0BWP7D5T16P96CPD)                   0.0209    0.0201     0.0736 f
+  n51035 (net)                        5       0.0019              0.0000     0.0736 f
+  U33189/B1 (IND2D0BWP7D5T16P96CPD)                     0.0209    0.0000     0.0736 f
+  U33189/ZN (IND2D0BWP7D5T16P96CPD)                     0.0222    0.0223     0.0959 r
+  n20371 (net)                        6       0.0024              0.0000     0.0959 r
+  U32769/A2 (ND2RTND0BWP7D5T16P96CPD)                   0.0222    0.0000     0.0959 r
+  U32769/ZN (ND2RTND0BWP7D5T16P96CPD)                   0.0121    0.0168     0.1126 f
+  n19888 (net)                        1       0.0004              0.0000     0.1126 f
+  U36860/A2 (AOI21RTND0BWP7D5T16P96CPD)                 0.0121    0.0000     0.1126 f
+  U36860/ZN (AOI21RTND0BWP7D5T16P96CPD)                 0.0478    0.0353     0.1480 r
+  hbm_rd_req (net)                    3       0.0029              0.0000     0.1480 r
+  U44394/I (INVRTND0BWP7D5T16P96CPD)                    0.0478    0.0000     0.1480 r
+  U44394/ZN (INVRTND0BWP7D5T16P96CPD)                   0.0336    0.0390     0.1869 f
+  n22822 (net)                        7       0.0029              0.0000     0.1869 f
+  U48949/C (OAOI211RTND0BWP7D5T16P96CPD)                0.0336    0.0000     0.1869 f
+  U48949/ZN (OAOI211RTND0BWP7D5T16P96CPD)               0.0541    0.0472     0.2342 r
+  hbm_rd_addr[6] (net)                1       0.0021              0.0000     0.2342 r
+  hbm_rd_addr[6] (out)                                  0.0541    0.0000     0.2342 r
+  data arrival time                                                          0.2342
+
+  clock CLK (rise edge)                                           5.0000     5.0000
+  clock network delay (ideal)                                     0.0000     5.0000
+  clock uncertainty                                              -0.1000     4.9000
+  output external delay                                          -0.1200     4.7800
+  data required time                                                         4.7800
+  ------------------------------------------------------------------------------------
+  data required time                                                         4.7800
+  data arrival time                                                         -0.2342
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                4.5458
+
+
+  Startpoint: state_regx1x
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: hbm_rd_addr[2]
+            (output port clocked by CLK)
+  Path Group: output
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  matmul_unit_ROWS4_INNER32_COLS4_DATA_W16_ACC_W36_TRANSPOSE_B1 ZeroWireload tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+  flash_attention_top ZeroWireload         tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+  matmul_unit_ROWS4_INNER4_COLS32_DATA_W16_ACC_W36_TRANSPOSE_B1 ZeroWireload tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+
+  Point                             Fanout       Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                           0.0000     0.0000
+  clock network delay (ideal)                                     0.0000     0.0000
+  state_regx1x/CP (DFCNQD0BWP7D5T16P96CPD)              0.0000    0.0000 #   0.0000 r
+  state_regx1x/Q (DFCNQD0BWP7D5T16P96CPD)               0.0140    0.0535     0.0535 r
+  state[1] (net)                      3       0.0012              0.0000     0.0535 r
+  U33285/I (INVRTND0BWP7D5T16P96CPD)                    0.0140    0.0000     0.0535 r
+  U33285/ZN (INVRTND0BWP7D5T16P96CPD)                   0.0209    0.0201     0.0736 f
+  n51035 (net)                        5       0.0019              0.0000     0.0736 f
+  U33189/B1 (IND2D0BWP7D5T16P96CPD)                     0.0209    0.0000     0.0736 f
+  U33189/ZN (IND2D0BWP7D5T16P96CPD)                     0.0222    0.0223     0.0959 r
+  n20371 (net)                        6       0.0024              0.0000     0.0959 r
+  U32769/A2 (ND2RTND0BWP7D5T16P96CPD)                   0.0222    0.0000     0.0959 r
+  U32769/ZN (ND2RTND0BWP7D5T16P96CPD)                   0.0121    0.0168     0.1126 f
+  n19888 (net)                        1       0.0004              0.0000     0.1126 f
+  U36860/A2 (AOI21RTND0BWP7D5T16P96CPD)                 0.0121    0.0000     0.1126 f
+  U36860/ZN (AOI21RTND0BWP7D5T16P96CPD)                 0.0478    0.0353     0.1480 r
+  hbm_rd_req (net)                    3       0.0029              0.0000     0.1480 r
+  U44394/I (INVRTND0BWP7D5T16P96CPD)                    0.0478    0.0000     0.1480 r
+  U44394/ZN (INVRTND0BWP7D5T16P96CPD)                   0.0336    0.0390     0.1869 f
+  n22822 (net)                        7       0.0029              0.0000     0.1869 f
+  U48940/A2 (NR2RTND0BWP7D5T16P96CPD)                   0.0336    0.0000     0.1869 f
+  U48940/ZN (NR2RTND0BWP7D5T16P96CPD)                   0.0327    0.0323     0.2193 r
+  hbm_rd_addr[2] (net)                1       0.0021              0.0000     0.2193 r
+  hbm_rd_addr[2] (out)                                  0.0327    0.0000     0.2193 r
+  data arrival time                                                          0.2193
+
+  clock CLK (rise edge)                                           5.0000     5.0000
+  clock network delay (ideal)                                     0.0000     5.0000
+  clock uncertainty                                              -0.1000     4.9000
+  output external delay                                          -0.1200     4.7800
+  data required time                                                         4.7800
+  ------------------------------------------------------------------------------------
+  data required time                                                         4.7800
+  data arrival time                                                         -0.2193
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                4.5607
+
+
+1

@@ -1,0 +1,47 @@
+ 
+****************************************
+Report : area
+Design : flash_attention_top
+Version: U-2022.12-SP5
+Date   : Tue May 12 10:04:32 2026
+****************************************
+
+Library(s) Used:
+
+    tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c (File: /usr/local/dkits/N16/TUFP/sclib/tcbn16ffcllbwp7d5t16p96cpd_170a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcbn16ffcllbwp7d5t16p96cpd_100d/tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c.db)
+
+Number of ports:                        18816
+Number of nets:                        299150
+Number of cells:                       260741
+Number of combinational cells:         243320
+Number of sequential cells:             15281
+Number of macros/black boxes:               0
+Number of buf/inv:                      33513
+Number of references:                     145
+
+Combinational area:              66961.335679
+Buf/Inv area:                     3335.040041
+Noncombinational area:           13623.643996
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                 80584.979675
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area            Local cell area
+                                  -------------------  ------------------------------ 
+Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-   Black-
+                                  Total       Total    national    national    boxes   Design
+--------------------------------  ----------  -------  ----------  ----------  ------  -------------------------------------------------------------
+flash_attention_top               80584.9797    100.0  14309.0840   8570.3731  0.0000  flash_attention_top
+u_pv                               3601.1519      4.5   3036.0268    565.1251  0.0000  matmul_unit_ROWS4_INNER32_COLS4_DATA_W16_ACC_W36_TRANSPOSE_B1
+u_qk                              33305.1491     41.3  28817.0032   4488.1458  0.0000  matmul_unit_ROWS4_INNER4_COLS32_DATA_W16_ACC_W36_TRANSPOSE_B1
+u_softmax                         17749.3707     22.0  17749.3707      0.0000  0.0000  softmax_unit_Br4_Bc32_DATA_W16_ACC_W36
+u_update                           3049.8508      3.8   3049.8508      0.0000  0.0000  output_update_Br4_Bc32_D4_DATA_W16_ACC_W36
+--------------------------------  ----------  -------  ----------  ----------  ------  -------------------------------------------------------------
+Total                                                  66961.3357  13623.6440  0.0000
+
+1

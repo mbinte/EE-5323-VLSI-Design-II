@@ -1,0 +1,40 @@
+****************************************
+Report : Threshold Voltage Group based leakage power
+	-threshold_voltage_group
+Design : flash_attention_top
+Version: U-2022.12-SP5
+Date   : Tue May 12 13:43:44 2026
+****************************************
+
+--------------------------------------------------------------------------------
+Other Vth:     Cells with a threshold_voltage_group attribute value other than 
+               what has been defined as Low Vth with the -lvth option.
+Undefined Vth: Cells which do not have the threshold_voltage_group attribute.
+--------------------------------------------------------------------------------
+Attributes :
+------------
+	 u -> user defined power group
+
+Power Group            DEFAULT_VTH_GROUP   Total
+Name                   leakage (%)         leakage (%)         Attrs
+--------------------------------------------------------------------------------
+memory                0.0000 (  0.00%)    0.0000 (  0.00%)      
+clock_network         0.0000 (  0.00%)    0.0000 (  0.00%)      
+black_box             0.0000 (  0.00%)    0.0000 (  0.00%)      
+io_pad                0.0000 (  0.00%)    0.0000 (  0.00%)      
+combinational      6.394e-06 (100.00%) 6.394e-06 (100.00%)      
+register           1.131e-06 (100.00%) 1.131e-06 (100.00%)      
+sequential            0.0000 (  0.00%)    0.0000 (  0.00%)      
+--------------------------------------------------------------------------------
+Total              7.525e-06 (100.00%) 7.525e-06 (100.00%)
+--------------------------------------------------------------------------------
+SUMMARY : 
+
+	Other Vth leakage (%)     =    0.0000 (  0.00%)
+	Undefined Vth leakage (%) = 7.525e-06 (100.00%)
+	----------------------------------------------
+	Total leakage (%)         = 7.525e-06 (100.00%)
+
+--------------------------------------------------------------------------------
+
+1

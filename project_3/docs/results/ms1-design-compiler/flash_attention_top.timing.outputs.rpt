@@ -1,0 +1,358 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -input_pins
+        -nets
+        -max_paths 5
+        -transition_time
+        -capacitance
+Design : flash_attention_top
+Version: U-2022.12-SP5
+Date   : Tue May 12 15:09:14 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt0p8v25c   Library: tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+Wire Load Model Mode: segmented
+
+  Startpoint: xfer_cnt_regx3x
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: hbm_rd_addr[5]
+            (output port clocked by CLK)
+  Path Group: output
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  matmul_unit_ROWS4_INNER16_COLS4_DATA_W16_ACC_W36_TRANSPOSE_B1 ZeroWireload tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+  flash_attention_top ZeroWireload         tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+  matmul_unit_ROWS4_INNER4_COLS16_DATA_W16_ACC_W36_TRANSPOSE_B1 ZeroWireload tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+
+  Point                                Fanout       Cap     Trans      Incr       Path
+  ---------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                              0.0000     0.0000
+  clock network delay (ideal)                                        0.0000     0.0000
+  xfer_cnt_regx3x/CP (DFCNQD0BWP7D5T16P96CPD)              0.0000    0.0000 #   0.0000 r
+  xfer_cnt_regx3x/Q (DFCNQD0BWP7D5T16P96CPD)               0.0337    0.0667     0.0667 r
+  xfer_cnt[3] (net)                     10       0.0040              0.0000     0.0667 r
+  U39738/I (INVRTND0BWP7D5T16P96CPD)                       0.0337    0.0000     0.0667 r
+  U39738/ZN (INVRTND0BWP7D5T16P96CPD)                      0.0428    0.0411     0.1078 f
+  n28516 (net)                          10       0.0042              0.0000     0.1078 f
+  U40368/A1 (OAI22RTND0BWP7D5T16P96CPD)                    0.0428    0.0000     0.1078 f
+  U40368/ZN (OAI22RTND0BWP7D5T16P96CPD)                    0.0288    0.0288     0.1366 r
+  n28510 (net)                           3       0.0012              0.0000     0.1366 r
+  U40436/I (INVRTND0BWP7D5T16P96CPD)                       0.0288    0.0000     0.1366 r
+  U40436/ZN (INVRTND0BWP7D5T16P96CPD)                      0.0133    0.0188     0.1554 f
+  n28512 (net)                           2       0.0008              0.0000     0.1554 f
+  U31463/B (OAI21RTND0BWP7D5T16P96CPD)                     0.0133    0.0000     0.1554 f
+  U31463/ZN (OAI21RTND0BWP7D5T16P96CPD)                    0.0148    0.0100     0.1654 r
+  n28511 (net)                           1       0.0004              0.0000     0.1654 r
+  U40437/B (OAI31RTND0BWP7D5T16P96CPD)                     0.0148    0.0000     0.1654 r
+  U40437/ZN (OAI31RTND0BWP7D5T16P96CPD)                    0.0255    0.0241     0.1896 f
+  n28533 (net)                           3       0.0012              0.0000     0.1896 f
+  U40439/A1 (ND2RTND0BWP7D5T16P96CPD)                      0.0255    0.0000     0.1896 f
+  U40439/ZN (ND2RTND0BWP7D5T16P96CPD)                      0.0125    0.0162     0.2058 r
+  n28532 (net)                           2       0.0009              0.0000     0.2058 r
+  U40460/B (OAI21RTND0BWP7D5T16P96CPD)                     0.0125    0.0000     0.2058 r
+  U40460/ZN (OAI21RTND0BWP7D5T16P96CPD)                    0.0246    0.0220     0.2278 f
+  n28609 (net)                           3       0.0012              0.0000     0.2278 f
+  U40461/I (INVRTND0BWP7D5T16P96CPD)                       0.0246    0.0000     0.2278 f
+  U40461/ZN (INVRTND0BWP7D5T16P96CPD)                      0.0119    0.0154     0.2432 r
+  n28583 (net)                           2       0.0008              0.0000     0.2432 r
+  U40537/A4 (NR4RTND0BWP7D5T16P96CPD)                      0.0119    0.0000     0.2432 r
+  U40537/ZN (NR4RTND0BWP7D5T16P96CPD)                      0.0116    0.0128     0.2560 f
+  n28584 (net)                           1       0.0004              0.0000     0.2560 f
+  U40538/B (AOI31RTND0BWP7D5T16P96CPD)                     0.0116    0.0000     0.2560 f
+  U40538/ZN (AOI31RTND0BWP7D5T16P96CPD)                    0.0247    0.0219     0.2779 r
+  n28765 (net)                           3       0.0013              0.0000     0.2779 r
+  U40565/B (OAI21RTND0BWP7D5T16P96CPD)                     0.0247    0.0000     0.2779 r
+  U40565/ZN (OAI21RTND0BWP7D5T16P96CPD)                    0.0201    0.0232     0.3011 f
+  n28755 (net)                           2       0.0008              0.0000     0.3011 f
+  U40567/A2 (AOI22RTND0BWP7D5T16P96CPD)                    0.0201    0.0000     0.3011 f
+  U40567/ZN (AOI22RTND0BWP7D5T16P96CPD)                    0.0177    0.0182     0.3193 r
+  n28615 (net)                           1       0.0004              0.0000     0.3193 r
+  U40568/B (OAI211RTND0BWP7D5T16P96CPD)                    0.0177    0.0000     0.3193 r
+  U40568/ZN (OAI211RTND0BWP7D5T16P96CPD)                   0.0520    0.0414     0.3606 f
+  hbm_rd_addr[5] (net)                   1       0.0021              0.0000     0.3606 f
+  hbm_rd_addr[5] (out)                                     0.0520    0.0000     0.3606 f
+  data arrival time                                                             0.3606
+
+  clock CLK (rise edge)                                              3.2000     3.2000
+  clock network delay (ideal)                                        0.0000     3.2000
+  clock uncertainty                                                 -0.1000     3.1000
+  output external delay                                             -0.1200     2.9800
+  data required time                                                            2.9800
+  ---------------------------------------------------------------------------------------
+  data required time                                                            2.9800
+  data arrival time                                                            -0.3606
+  ---------------------------------------------------------------------------------------
+  slack (MET)                                                                   2.6194
+
+
+  Startpoint: i_cnt_regx0x
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: hbm_rd_addr[6]
+            (output port clocked by CLK)
+  Path Group: output
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  matmul_unit_ROWS4_INNER16_COLS4_DATA_W16_ACC_W36_TRANSPOSE_B1 ZeroWireload tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+  flash_attention_top ZeroWireload         tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+  matmul_unit_ROWS4_INNER4_COLS16_DATA_W16_ACC_W36_TRANSPOSE_B1 ZeroWireload tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+
+  Point                             Fanout       Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                           0.0000     0.0000
+  clock network delay (ideal)                                     0.0000     0.0000
+  i_cnt_regx0x/CP (DFCNQD0BWP7D5T16P96CPD)              0.0000    0.0000 #   0.0000 r
+  i_cnt_regx0x/Q (DFCNQD0BWP7D5T16P96CPD)               0.0280    0.0631     0.0631 r
+  N1184 (net)                         8       0.0032              0.0000     0.0631 r
+  U31960/I (INVRTND0BWP7D5T16P96CPD)                    0.0280    0.0000     0.0631 r
+  U31960/ZN (INVRTND0BWP7D5T16P96CPD)                   0.0300    0.0307     0.0938 f
+  n28669 (net)                        7       0.0028              0.0000     0.0938 f
+  U40423/A1 (NR2RTND0BWP7D5T16P96CPD)                   0.0300    0.0000     0.0938 f
+  U40423/ZN (NR2RTND0BWP7D5T16P96CPD)                   0.0225    0.0245     0.1183 r
+  n28500 (net)                        3       0.0012              0.0000     0.1183 r
+  U31652/I (INVRTND0BWP7D5T16P96CPD)                    0.0225    0.0000     0.1183 r
+  U31652/ZN (INVRTND0BWP7D5T16P96CPD)                   0.0125    0.0166     0.1350 f
+  n28501 (net)                        2       0.0008              0.0000     0.1350 f
+  U40428/A2 (AOI22RTND0BWP7D5T16P96CPD)                 0.0125    0.0000     0.1350 f
+  U40428/ZN (AOI22RTND0BWP7D5T16P96CPD)                 0.0217    0.0190     0.1540 r
+  n28502 (net)                        2       0.0008              0.0000     0.1540 r
+  U40429/A2 (NR2RTND0BWP7D5T16P96CPD)                   0.0217    0.0000     0.1540 r
+  U40429/ZN (NR2RTND0BWP7D5T16P96CPD)                   0.0132    0.0169     0.1709 f
+  n28513 (net)                        2       0.0008              0.0000     0.1709 f
+  U40438/B (AOI21RTND0BWP7D5T16P96CPD)                  0.0132    0.0000     0.1709 f
+  U40438/ZN (AOI21RTND0BWP7D5T16P96CPD)                 0.0182    0.0176     0.1885 r
+  n28515 (net)                        2       0.0008              0.0000     0.1885 r
+  U40439/A2 (ND2RTND0BWP7D5T16P96CPD)                   0.0182    0.0000     0.1885 r
+  U40439/ZN (ND2RTND0BWP7D5T16P96CPD)                   0.0195    0.0193     0.2078 f
+  n28532 (net)                        2       0.0008              0.0000     0.2078 f
+  U40460/B (OAI21RTND0BWP7D5T16P96CPD)                  0.0195    0.0000     0.2078 f
+  U40460/ZN (OAI21RTND0BWP7D5T16P96CPD)                 0.0246    0.0161     0.2239 r
+  n28609 (net)                        3       0.0012              0.0000     0.2239 r
+  U40461/I (INVRTND0BWP7D5T16P96CPD)                    0.0246    0.0000     0.2239 r
+  U40461/ZN (INVRTND0BWP7D5T16P96CPD)                   0.0127    0.0173     0.2412 f
+  n28583 (net)                        2       0.0008              0.0000     0.2412 f
+  U40537/A4 (NR4RTND0BWP7D5T16P96CPD)                   0.0127    0.0000     0.2412 f
+  U40537/ZN (NR4RTND0BWP7D5T16P96CPD)                   0.0238    0.0243     0.2654 r
+  n28584 (net)                        1       0.0004              0.0000     0.2654 r
+  U40538/B (AOI31RTND0BWP7D5T16P96CPD)                  0.0238    0.0000     0.2654 r
+  U40538/ZN (AOI31RTND0BWP7D5T16P96CPD)                 0.0328    0.0189     0.2844 f
+  n28765 (net)                        3       0.0012              0.0000     0.2844 f
+  U40539/A1 (ND3RTND0BWP7D5T16P96CPD)                   0.0328    0.0000     0.2844 f
+  U40539/ZN (ND3RTND0BWP7D5T16P96CPD)                   0.0138    0.0157     0.3001 r
+  n28586 (net)                        1       0.0004              0.0000     0.3001 r
+  U40540/C (OAI211RTND0BWP7D5T16P96CPD)                 0.0138    0.0000     0.3001 r
+  U40540/ZN (OAI211RTND0BWP7D5T16P96CPD)                0.0525    0.0405     0.3406 f
+  hbm_rd_addr[6] (net)                1       0.0021              0.0000     0.3406 f
+  hbm_rd_addr[6] (out)                                  0.0525    0.0000     0.3406 f
+  data arrival time                                                          0.3406
+
+  clock CLK (rise edge)                                           3.2000     3.2000
+  clock network delay (ideal)                                     0.0000     3.2000
+  clock uncertainty                                              -0.1000     3.1000
+  output external delay                                          -0.1200     2.9800
+  data required time                                                         2.9800
+  ------------------------------------------------------------------------------------
+  data required time                                                         2.9800
+  data arrival time                                                         -0.3406
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                2.6394
+
+
+  Startpoint: xfer_cnt_regx3x
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: hbm_rd_addr[4]
+            (output port clocked by CLK)
+  Path Group: output
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  matmul_unit_ROWS4_INNER16_COLS4_DATA_W16_ACC_W36_TRANSPOSE_B1 ZeroWireload tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+  flash_attention_top ZeroWireload         tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+  matmul_unit_ROWS4_INNER4_COLS16_DATA_W16_ACC_W36_TRANSPOSE_B1 ZeroWireload tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+
+  Point                                Fanout       Cap     Trans      Incr       Path
+  ---------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                              0.0000     0.0000
+  clock network delay (ideal)                                        0.0000     0.0000
+  xfer_cnt_regx3x/CP (DFCNQD0BWP7D5T16P96CPD)              0.0000    0.0000 #   0.0000 r
+  xfer_cnt_regx3x/Q (DFCNQD0BWP7D5T16P96CPD)               0.0337    0.0667     0.0667 r
+  xfer_cnt[3] (net)                     10       0.0040              0.0000     0.0667 r
+  U39738/I (INVRTND0BWP7D5T16P96CPD)                       0.0337    0.0000     0.0667 r
+  U39738/ZN (INVRTND0BWP7D5T16P96CPD)                      0.0428    0.0411     0.1078 f
+  n28516 (net)                          10       0.0042              0.0000     0.1078 f
+  U40368/A1 (OAI22RTND0BWP7D5T16P96CPD)                    0.0428    0.0000     0.1078 f
+  U40368/ZN (OAI22RTND0BWP7D5T16P96CPD)                    0.0288    0.0288     0.1366 r
+  n28510 (net)                           3       0.0012              0.0000     0.1366 r
+  U40436/I (INVRTND0BWP7D5T16P96CPD)                       0.0288    0.0000     0.1366 r
+  U40436/ZN (INVRTND0BWP7D5T16P96CPD)                      0.0133    0.0188     0.1554 f
+  n28512 (net)                           2       0.0008              0.0000     0.1554 f
+  U31463/B (OAI21RTND0BWP7D5T16P96CPD)                     0.0133    0.0000     0.1554 f
+  U31463/ZN (OAI21RTND0BWP7D5T16P96CPD)                    0.0148    0.0100     0.1654 r
+  n28511 (net)                           1       0.0004              0.0000     0.1654 r
+  U40437/B (OAI31RTND0BWP7D5T16P96CPD)                     0.0148    0.0000     0.1654 r
+  U40437/ZN (OAI31RTND0BWP7D5T16P96CPD)                    0.0255    0.0241     0.1896 f
+  n28533 (net)                           3       0.0012              0.0000     0.1896 f
+  U40439/A1 (ND2RTND0BWP7D5T16P96CPD)                      0.0255    0.0000     0.1896 f
+  U40439/ZN (ND2RTND0BWP7D5T16P96CPD)                      0.0125    0.0162     0.2058 r
+  n28532 (net)                           2       0.0009              0.0000     0.2058 r
+  U40460/B (OAI21RTND0BWP7D5T16P96CPD)                     0.0125    0.0000     0.2058 r
+  U40460/ZN (OAI21RTND0BWP7D5T16P96CPD)                    0.0246    0.0220     0.2278 f
+  n28609 (net)                           3       0.0012              0.0000     0.2278 f
+  U40461/I (INVRTND0BWP7D5T16P96CPD)                       0.0246    0.0000     0.2278 f
+  U40461/ZN (INVRTND0BWP7D5T16P96CPD)                      0.0119    0.0154     0.2432 r
+  n28583 (net)                           2       0.0008              0.0000     0.2432 r
+  U40462/B1 (AOI22RTND0BWP7D5T16P96CPD)                    0.0119    0.0000     0.2432 r
+  U40462/ZN (AOI22RTND0BWP7D5T16P96CPD)                    0.0234    0.0197     0.2629 f
+  n28757 (net)                           2       0.0008              0.0000     0.2629 f
+  U40466/A1 (AOI21RTND0BWP7D5T16P96CPD)                    0.0234    0.0000     0.2629 f
+  U40466/ZN (AOI21RTND0BWP7D5T16P96CPD)                    0.0148    0.0176     0.2805 r
+  n28537 (net)                           1       0.0004              0.0000     0.2805 r
+  U40467/B (OAI21RTND0BWP7D5T16P96CPD)                     0.0148    0.0000     0.2805 r
+  U40467/ZN (OAI21RTND0BWP7D5T16P96CPD)                    0.0369    0.0310     0.3115 f
+  hbm_rd_addr[4] (net)                   1       0.0021              0.0000     0.3115 f
+  hbm_rd_addr[4] (out)                                     0.0369    0.0000     0.3115 f
+  data arrival time                                                             0.3115
+
+  clock CLK (rise edge)                                              3.2000     3.2000
+  clock network delay (ideal)                                        0.0000     3.2000
+  clock uncertainty                                                 -0.1000     3.1000
+  output external delay                                             -0.1200     2.9800
+  data required time                                                            2.9800
+  ---------------------------------------------------------------------------------------
+  data required time                                                            2.9800
+  data arrival time                                                            -0.3115
+  ---------------------------------------------------------------------------------------
+  slack (MET)                                                                   2.6685
+
+
+  Startpoint: xfer_cnt_regx3x
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: hbm_rd_addr[3]
+            (output port clocked by CLK)
+  Path Group: output
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  matmul_unit_ROWS4_INNER16_COLS4_DATA_W16_ACC_W36_TRANSPOSE_B1 ZeroWireload tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+  flash_attention_top ZeroWireload         tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+  matmul_unit_ROWS4_INNER4_COLS16_DATA_W16_ACC_W36_TRANSPOSE_B1 ZeroWireload tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+
+  Point                                Fanout       Cap     Trans      Incr       Path
+  ---------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                              0.0000     0.0000
+  clock network delay (ideal)                                        0.0000     0.0000
+  xfer_cnt_regx3x/CP (DFCNQD0BWP7D5T16P96CPD)              0.0000    0.0000 #   0.0000 r
+  xfer_cnt_regx3x/Q (DFCNQD0BWP7D5T16P96CPD)               0.0337    0.0667     0.0667 r
+  xfer_cnt[3] (net)                     10       0.0040              0.0000     0.0667 r
+  U39738/I (INVRTND0BWP7D5T16P96CPD)                       0.0337    0.0000     0.0667 r
+  U39738/ZN (INVRTND0BWP7D5T16P96CPD)                      0.0428    0.0411     0.1078 f
+  n28516 (net)                          10       0.0042              0.0000     0.1078 f
+  U40368/A1 (OAI22RTND0BWP7D5T16P96CPD)                    0.0428    0.0000     0.1078 f
+  U40368/ZN (OAI22RTND0BWP7D5T16P96CPD)                    0.0288    0.0288     0.1366 r
+  n28510 (net)                           3       0.0012              0.0000     0.1366 r
+  U40436/I (INVRTND0BWP7D5T16P96CPD)                       0.0288    0.0000     0.1366 r
+  U40436/ZN (INVRTND0BWP7D5T16P96CPD)                      0.0133    0.0188     0.1554 f
+  n28512 (net)                           2       0.0008              0.0000     0.1554 f
+  U31463/B (OAI21RTND0BWP7D5T16P96CPD)                     0.0133    0.0000     0.1554 f
+  U31463/ZN (OAI21RTND0BWP7D5T16P96CPD)                    0.0148    0.0100     0.1654 r
+  n28511 (net)                           1       0.0004              0.0000     0.1654 r
+  U40437/B (OAI31RTND0BWP7D5T16P96CPD)                     0.0148    0.0000     0.1654 r
+  U40437/ZN (OAI31RTND0BWP7D5T16P96CPD)                    0.0255    0.0241     0.1896 f
+  n28533 (net)                           3       0.0012              0.0000     0.1896 f
+  U40439/A1 (ND2RTND0BWP7D5T16P96CPD)                      0.0255    0.0000     0.1896 f
+  U40439/ZN (ND2RTND0BWP7D5T16P96CPD)                      0.0125    0.0162     0.2058 r
+  n28532 (net)                           2       0.0009              0.0000     0.2058 r
+  U40440/B (OAI21RTND0BWP7D5T16P96CPD)                     0.0125    0.0000     0.2058 r
+  U40440/ZN (OAI21RTND0BWP7D5T16P96CPD)                    0.0193    0.0191     0.2249 f
+  n28751 (net)                           2       0.0009              0.0000     0.2249 f
+  U40441/B2 (AOI22RTND0BWP7D5T16P96CPD)                    0.0193    0.0000     0.2249 f
+  U40441/ZN (AOI22RTND0BWP7D5T16P96CPD)                    0.0151    0.0205     0.2454 r
+  n28519 (net)                           1       0.0004              0.0000     0.2454 r
+  U40444/B (OAI211RTND0BWP7D5T16P96CPD)                    0.0151    0.0000     0.2454 r
+  U40444/ZN (OAI211RTND0BWP7D5T16P96CPD)                   0.0517    0.0403     0.2857 f
+  hbm_rd_addr[3] (net)                   1       0.0021              0.0000     0.2857 f
+  hbm_rd_addr[3] (out)                                     0.0517    0.0000     0.2857 f
+  data arrival time                                                             0.2857
+
+  clock CLK (rise edge)                                              3.2000     3.2000
+  clock network delay (ideal)                                        0.0000     3.2000
+  clock uncertainty                                                 -0.1000     3.1000
+  output external delay                                             -0.1200     2.9800
+  data required time                                                            2.9800
+  ---------------------------------------------------------------------------------------
+  data required time                                                            2.9800
+  data arrival time                                                            -0.2857
+  ---------------------------------------------------------------------------------------
+  slack (MET)                                                                   2.6943
+
+
+  Startpoint: state_regx1x
+              (rising edge-triggered flip-flop clocked by CLK)
+  Endpoint: hbm_rd_addr[0]
+            (output port clocked by CLK)
+  Path Group: output
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  matmul_unit_ROWS4_INNER16_COLS4_DATA_W16_ACC_W36_TRANSPOSE_B1 ZeroWireload tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+  flash_attention_top ZeroWireload         tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+  matmul_unit_ROWS4_INNER4_COLS16_DATA_W16_ACC_W36_TRANSPOSE_B1 ZeroWireload tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c
+
+  Point                             Fanout       Cap     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock CLK (rise edge)                                           0.0000     0.0000
+  clock network delay (ideal)                                     0.0000     0.0000
+  state_regx1x/CP (DFCNQD0BWP7D5T16P96CPD)              0.0000    0.0000 #   0.0000 r
+  state_regx1x/Q (DFCNQD0BWP7D5T16P96CPD)               0.0338    0.0667     0.0667 r
+  state[1] (net)                     10       0.0040              0.0000     0.0667 r
+  U28072/I (INVRTND0BWP7D5T16P96CPD)                    0.0338    0.0000     0.0667 r
+  U28072/ZN (INVRTND0BWP7D5T16P96CPD)                   0.0202    0.0255     0.0922 f
+  n28729 (net)                        4       0.0016              0.0000     0.0922 f
+  U16981/A1 (NR2RTND0BWP7D5T16P96CPD)                   0.0202    0.0000     0.0922 f
+  U16981/ZN (NR2RTND0BWP7D5T16P96CPD)                   0.0507    0.0393     0.1315 r
+  n58757 (net)                        9       0.0036              0.0000     0.1315 r
+  U19784/I (INVRTND0BWP7D5T16P96CPD)                    0.0507    0.0000     0.1315 r
+  U19784/ZN (INVRTND0BWP7D5T16P96CPD)                   0.0237    0.0316     0.1631 f
+  n29588 (net)                        4       0.0016              0.0000     0.1631 f
+  U16916/A1 (NR2RTND0BWP7D5T16P96CPD)                   0.0237    0.0000     0.1631 f
+  U16916/ZN (NR2RTND0BWP7D5T16P96CPD)                   0.0320    0.0291     0.1921 r
+  n55326 (net)                        5       0.0021              0.0000     0.1921 r
+  U19749/I (INVRTND0BWP7D5T16P96CPD)                    0.0320    0.0000     0.1921 r
+  U19749/ZN (INVRTND0BWP7D5T16P96CPD)                   0.0231    0.0272     0.2193 f
+  n56154 (net)                        5       0.0019              0.0000     0.2193 f
+  U26348/A2 (ND3RTND0BWP7D5T16P96CPD)                   0.0231    0.0000     0.2193 f
+  U26348/ZN (ND3RTND0BWP7D5T16P96CPD)                   0.0192    0.0181     0.2374 r
+  n58752 (net)                        3       0.0012              0.0000     0.2374 r
+  U19741/A2 (NR2RTND0BWP7D5T16P96CPD)                   0.0192    0.0000     0.2374 r
+  U19741/ZN (NR2RTND0BWP7D5T16P96CPD)                   0.0203    0.0155     0.2529 f
+  n28507 (net)                        2       0.0008              0.0000     0.2529 f
+  U32052/A1 (OAI22RTND0BWP7D5T16P96CPD)                 0.0203    0.0000     0.2529 f
+  U32052/ZN (OAI22RTND0BWP7D5T16P96CPD)                 0.0393    0.0292     0.2821 r
+  hbm_rd_addr[0] (net)                1       0.0021              0.0000     0.2821 r
+  hbm_rd_addr[0] (out)                                  0.0393    0.0000     0.2821 r
+  data arrival time                                                          0.2821
+
+  clock CLK (rise edge)                                           3.2000     3.2000
+  clock network delay (ideal)                                     0.0000     3.2000
+  clock uncertainty                                              -0.1000     3.1000
+  output external delay                                          -0.1200     2.9800
+  data required time                                                         2.9800
+  ------------------------------------------------------------------------------------
+  data required time                                                         2.9800
+  data arrival time                                                         -0.2821
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                2.6979
+
+
+1

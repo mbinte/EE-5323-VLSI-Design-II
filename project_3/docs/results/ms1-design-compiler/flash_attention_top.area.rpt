@@ -1,0 +1,30 @@
+ 
+****************************************
+Report : area
+Design : flash_attention_top
+Version: U-2022.12-SP5
+Date   : Tue May 12 15:08:51 2026
+****************************************
+
+Library(s) Used:
+
+    tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c (File: /usr/local/dkits/N16/TUFP/sclib/tcbn16ffcllbwp7d5t16p96cpd_170a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcbn16ffcllbwp7d5t16p96cpd_100d/tcbn16ffcllbwp7d5t16p96cpdtt0p8v25c.db)
+
+Number of ports:                         8912
+Number of nets:                        175197
+Number of cells:                       152693
+Number of combinational cells:         144788
+Number of sequential cells:              7454
+Number of macros/black boxes:               0
+Number of buf/inv:                      18230
+Number of references:                     254
+
+Combinational area:              40100.520595
+Buf/Inv area:                     1802.787863
+Noncombinational area:            6683.120554
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                 46783.641148
+Total area:                 undefined
+1
