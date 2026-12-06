@@ -1,0 +1,8 @@
+$DATA1 SOURCE='PrimeSim HSPICE' VERSION='U-2023.03-SP2 linux6' PARAM_COUNT=0
+.TITLE '* testbench for nand2_x1, typical corner, 70 c. first line is a comment on purpose.'
+ tphl_b           tphl_a           tplh_a           tplh_b          
+ y_high_00        y_high_10        y_low_11         y_high_01       
+ y_low_11b        y_high_10b       temper           alter#          
+  1.500e-11        1.421e-11        1.130e-11        1.182e-11      
+    0.8000           0.8000         2.560e-05          0.8002       
+  8.555e-05          0.7999          70.0000        1               

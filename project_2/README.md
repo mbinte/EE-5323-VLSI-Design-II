@@ -109,11 +109,10 @@ Same test at 40 ps (25 GHz).
 | Path | Content |
 |---|---|
 | `Project2_assignment.pdf` | Assignment text |
-| `binte005_Project2/` | Submission folder with report PDF, Virtuoso library P2RF_v003, simulation netlist and testbenches, README.txt |
+| `Project2_submission/` | Submission folder with report PDF, Virtuoso library P2RF_v003, simulation netlist and testbenches, README.txt |
 | `simulation_wave/` | Testbench copies that also save waveforms (used for the figures) |
 | `results/raw/` | HSPICE measurement results (.mt0) |
 | `figures/` | Virtuoso screenshots (raw and white background), block diagrams, waveform plots |
-| `scripts/` | Python scripts that make the diagrams, plots and report, and the server run script |
 | `docs/` | Design notes written during the design |
 
 ## Reproduce
@@ -121,22 +120,12 @@ Same test at 40 ps (25 GHz).
 Simulate on a machine with HSPICE and the tsmc16 models.
 
 ```
-cd binte005_Project2/simulation
+cd Project2_submission/simulation
 hspice -i tb_rf_fmax_v003.sp -o out
-```
-
-Rebuild the figures and the report from the simulation output.
-
-```
-python3 scripts/make_diagrams_v004.py figures/diagrams
-python3 scripts/plot_waves_v001.py <runs folder> figures/waves
-python3 scripts/make_report_v001.py binte005_Project2/Report_Project2_binte005.pdf
 ```
 
 Compress for Canvas.
 
 ```
-tar -cvjf binte005_Project2.bz2 binte005_Project2
+tar -cvjf Project2_submission.bz2 Project2_submission
 ```
-
-The Virtuoso library path on the university server is `/home/binte005/EE5324_STDCELL/virtuoso/P2RF_v003`.
