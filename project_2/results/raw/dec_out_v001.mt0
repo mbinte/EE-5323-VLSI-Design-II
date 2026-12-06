@@ -1,0 +1,5 @@
+$DATA1 SOURCE='PrimeSim HSPICE' VERSION='U-2023.03-SP2 linux6' PARAM_COUNT=0
+$OPTION MEASFORM=1
+.TITLE '* tb_dec: dec2to4 alone, all codes, all transitions, enable, delays'
+maxerr pass tr1_wl1 tf1_wl0 tr2_wl0 tf2_wl1 tr3_wl2 tf3_wl0 tr4_wl0 tf4_wl2 tr5_wl3 tf5_wl0 tr6_wl1 tf6_wl3 tr7_wl2 tf7_wl1 tr8_wl1 tf8_wl2 tr9_wl3 tf9_wl1 tr10_wl2 tf10_wl3 tr11_wl3 tf11_wl2 tr12_wl0 tf12_wl3 tf13_wl0 tr15_wl1 tf16_wl1 tr18_wl3 tr19_wl2 tf19_wl3 tf20_wl2 temper alter#
+ 6.780e-05  1.000e+00  1.414e-11  1.377e-11  1.857e-11  1.132e-11  1.359e-11  1.307e-11  1.776e-11  1.078e-11  1.516e-11  1.130e-11  1.761e-11  1.070e-11  2.190e-11  1.129e-11  1.822e-11  8.797e-12  1.343e-11  1.295e-11  1.861e-11  1.134e-11  1.368e-11  1.382e-11  1.923e-11  8.541e-12  1.016e-11  1.248e-11  9.928e-12  1.252e-11  1.856e-11  1.134e-11  9.116e-12  7.000e+01 1

@@ -1,0 +1,126 @@
+4x4 register file schematics, notes v001
+=========================================
+
+Final library: P2RF_v003, built in one job by output/sch_v003.il (highest number counts).
+Helper files the script loads: chk_lib.il and prelude_v002.txt. The prelude has the wire, label and symbol helpers and the flat counter.
+Generator: gen_v005.py together with rfgeo_v003.py, which reads rf_v004.sp. Command:
+  python3 gen_v005.py P2RF_v003 output/sch_v003.il dff,col4x1,clkgate,array4x4,dec2to4,rf4x4
+Run with: tools/vir output/sch_v003.il chk_lib.il prelude_v002.txt   (full log in log_v003.txt)
+
+Cells (every cell has a schematic and a symbol view in P2RF_v003)
+-------------------------------------------------------------------
+cell      transistors in cell  flat transistors  flat fins  netlist (flat)
+dff       16                   16                16         16 / 16
+col4x1    16 + 4 dff           80                84         80 / 84
+clkgate   14                   14                22         (own cell, 4 per array)
+array4x4  4 + 4 col4x1 + 4 clkgate + 5 dff
+                               460               510        460 / 510
+dec2to4   36 (flat)            36                36         36 / 36
+rf4x4     0 + 2 dec2to4 + 1 array4x4
+                               532               582        532 / 582
+
+clkgate is my own cell for the per-word write clock gate (transmission gate latch, inverter,
+clocked feedback inverter, NAND2, output inverter). It is the xgl<k>/xgn<k>/xgd<k> group of
+array4x4. The cell's internal nets are en, enb, fb_x, fb_y and gn_x. Its ports are WWL, Clk, ClkB, GCK, GCKB, VDD and VSS.
+Instance names are the netlist names without the leading x (for example xmtgn is mtgn and xc0 is c0).
+Exception: the clock gate devices are now inside clkgate as gltgn, glip, gnpa, gdp and so on, and
+array4x4 has the instances cg0..cg3 in their place.
+Bus bits use Virtuoso notation: Data_in[3] in the netlist is Data_in<3> in the schematics.
+
+Device parameters
+-----------------
+Each transistor uses the master named in its netlist line: lvt for dff, col4x1 and array4x4,
+svt for dec2to4. Each one has nfin, nFin, l = "16n" and w set as strings. The values were
+read back after the build:
+  nfin 1 -> w 10n, nfin 2 -> w 58n, nfin 3 -> w 106n, l 16n (these are the netlist values).
+Note: setting only nfin through ~> in batch mode did NOT update w (it stayed at the 58n default).
+The earlier library P2RF_v002 had that problem. In P2RF_v003, w is therefore set explicitly
+to the netlist value.
+
+Checks run on every cell, with results (job log log_v003.txt)
+-------------------------------------------------------------
+1. chkNets against expected net lists generated from rf_v004.sp. Python parses the netlist.
+   The expected lists for clkgate and array4x4 are derived automatically from the array4x4 subckt.
+   dff 13/13, col4x1 34/34, clkgate 12/12, array4x4 40/40, dec2to4 23/23, rf4x4 25/25.
+   Every cell: missing 0, extra 0. VDD and VSS are checked like any other net.
+2. chkOverlap: 0 overlaps in every cell.
+3. schCheck: 0 errors in every cell. Warnings:
+   - col4x1: 8 warnings, "floating output" on QB of c0..c3 and "floating net" qb0..qb3.
+   - array4x4: 2 warnings, "floating output" on QB of rre and "floating net" reqx.
+   These come from the netlist itself: the QB outputs of the bit cells and of the RE register
+   are unused (qb0..qb3 and reqx each have one connection in rf_v004.sp). Each one ends in a
+   short wire stub that carries its netlist name, so the net exists with the same name and
+   single member as in the netlist. These warnings are expected and were left as they are.
+   All other cells have 0 warnings.
+4. Transistor and fin counts (chkCount for the cell, flatCount through the hierarchy): see the
+   table above. All flat numbers equal the SPEC values.
+5. Python geometry checks, run before every Virtuoso job (rfgeo_v003.py analyze), all clean:
+   - connectivity computed from the drawn geometry matches the netlist (same result as chkNets)
+   - no terminal sits in the middle of a wire, and wires only join at wire ends
+   - no collinear overlap of wires of different nets
+   - parallel wires of different nets are at least 2 grid steps apart, and no wire end of one
+     net is closer than 2 grid steps to a wire of another net
+   - no wire runs through a transistor body, a symbol body or a pin
+   - all points are on the 0.0625 grid
+   - crossings of different nets are counted and are always true crossings (no end lands on the other wire)
+
+Drawing notes
+-------------
+dff: same look as style_reference.png. VDD rail on top, VSS rail at the bottom. Rail drops
+  and body loops are real wires, and junction dots appear at T joins. Left to right: input TG
+  (mtgp/mtgn), clocked feedback inverter (mirrored so its gates face right), forward inverter,
+  slave TG, slave feedback (mirrored), output inverter. Inputs D, CK, CKB are on the left;
+  outputs Q and QB are on the right. Net labels on wires: D, m1, m2, QB, Q, mfb_x, mfb_y,
+  sfb_x, sfb_y, CK, CKB, VDD, VSS.
+  CK and CKB reach the gates through short labelled stubs.
+col4x1: input inverter on the left, a dib bus to the four dff symbols, read TGs to the
+  vertical RBL bus, then the keeper (clocked inverter, mirrored) and the output inverter
+  (3 fins) to Data_out. The word clocks, read word lines, RE and REB reach their gates and
+  dff pins through labelled stubs from the input pins.
+  The inverter and keeper groups use short labelled local rails for VDD and VSS.
+clkgate: same row style as dff, with real VDD and VSS rails.
+array4x4: Clk inverter on the left and two clock spines (Clk, ClkB) wired to the four
+  clkgate and five dff symbols. A staircase channel takes the 18 word line nets into a bus
+  band, and the bus band is tapped by the four col4x1 symbols, whose control pins are on
+  the top edge. Data_in lines come from the left and Data_out lines go to the right under
+  the columns. The RE complement inverter (rebp/rebn) sits next to the RE register.
+dec2to4: drawn flat. Two input inverter rows, then four rows of NAND3 plus driver inverter,
+  each row with labelled VDD and VSS rails.
+rf4x4: write decoder dw and read decoder dr, their WL outputs wired straight to the
+  array4x4 WWL/RWL pins (labels wwl0..3 and rwl0..3). RE is wired to both dr EN and the array
+  RE pin. All port names are as in the netlist.
+
+Still not as it should be / limitations
+---------------------------------------
+- Nothing could be looked at as a picture. The layout was reasoned out by coordinates and
+  checked by the Python geometry checks listed above.
+- Crossings, all at right angles with no junction:
+  - dff: 5 crossings (two per latch for the cross coupled feedback, one for QB to the output pin).
+  - clkgate: 2 crossings. col4x1: 2 crossings (keeper loop).
+  - array4x4: 627 crossings. Most are the bus taps of the 18-line word line bus crossing the
+    lower bus lines, plus the Clk taps crossing the ClkB spine and 6 data line crossings.
+  - dec2to4 and rf4x4: no crossings.
+- In dec2to4 the NAND3 gate inputs (EN, A1/A1B, A0/A0B) use labelled stubs on every gate
+  instead of drawn wires between the P and N gate of each input. Drawing them as wires would
+  need 3 crossings per NAND3. The inverters, the NAND3 output and series nodes, and the
+  driver inverters are all real wires.
+- Supplies of symbol instances (dff, clkgate, col4x1, dec2to4) use short labelled VDD and
+  VSS stubs, not one long rail. col4x1 and dec2to4 use labelled local rails.
+- Symbols are drawn by my own SKILL procedure (box, pin stubs, pin labels, instance name
+  label), not by schPinListToSymbol. This lets the pin positions follow the wiring of the
+  parent cells.
+
+History of attempts (all kept)
+------------------------------
+- run_v001.il -> P2RF_v001: dff only, first test. All checks passed.
+- output/sch_v001.il -> P2RF_v002: all six cells, all checks passed. But w was left at the
+  PDK default and rf4x4 had no symbol. Superseded.
+- output/sch_v002.il: generated with explicit w and the rf4x4 symbol, never run. Superseded by
+  sch_v003, which adds the parameter read back.
+- output/sch_v003.il -> P2RF_v003: final.
+- Library registration: P2RF_v002 was found by a later job (q_v001.il), so the tool's cds.lib
+  bookkeeping works.
+- Rule slip to report: run_v002.il in the work directory was written twice by the generator
+  (gen_v002.py, then gen_v003.py with the same output name). Both versions were generated
+  scripts that had not been run yet. No library and no other file was affected. Every later
+  file uses a new name.

@@ -1,0 +1,194 @@
+4x4 DFF register file, TSMC 16nm (typical corner TTMacro_MOS_MOSCAP, 70 C, VDD = 0.8 V)
+========================================================================================
+
+CURRENT FILE VERSIONS
+  netlist           rf_v004.sp
+  decoder tb        tb_dec_v003.sp        (includes rf_v004.sp)
+  functional tb     tb_rf_func_v004.sp    (period 100 ps, includes rf_v004.sp)
+  delay tb          tb_rf_delay_v005.sp   (period 100 ps, includes rf_v004.sp)
+  fmax tb           tb_rf_fmax_v003.sp    (period 40 ps = minimum passing period, includes rf_v004.sp)
+  notes             notes_v004.txt
+  Run, e.g.: tools/sim output/tb_rf_fmax_v003.sp output/rf_v004.sp
+  Older versions are kept as history only. NOTE: rf testbenches before tb_rf_func_v004 /
+  tb_rf_delay_v005 / tb_rf_fmax_v003 had a clock PWL whose 22 ps fall ramp overlapped the next
+  rise for T < 44 ps (fixed: 50% duty now defined at the 50% crossings, valid down to T = 39 ps).
+
+1. ARCHITECTURE (rf_v004.sp)
+----------------------------
+Subcircuits: dff, col4x1, array4x4, dec2to4, rf4x4 (top, pins exactly as SPEC.md).
+
+dff (16 T): static positive-edge master-slave flip-flop. Transmission-gate inputs, clocked
+  tristate feedback in master and slave (fully static, no ratioed fights), external CK/CKB.
+  Pins D CK CKB Q QB (QB = slave storage node, the complement of Q).
+  Used as the bit cell (16x) and as read word line register (5x).
+
+col4x1 (80 T): one bit of the four words.
+  Pins: Data_in Data_out GCK0..3 GCKB0..3 RWL0..3 RWLB0..3 RE REB VDD VSS. The SPEC signals reach the
+  column in decoded form: Clk, WE and Addr_wr as the gated word clocks GCK<k> = Clk & WE & (Addr_wr==k)
+  (+ complements), RE and Addr_rd as the registered read word lines RWL<k> = RE & (Addr_rd==k)
+  (+ complements), and RE (sampled) / REB for the keeper.
+  - Data_in inverter (cells store the complement of the data).
+  - 4 dff bit cells, cell k clocked by the gated word clock GCK<k>/GCKB<k>.
+  - Read port per cell: transmission gate from cell Q to the column read bit line RBL,
+    controlled by RWL<k>/RWLB<k>.
+  - Output inverter RBL -> Data_out (nfin 3/3) and a clocked feedback inverter Data_out -> RBL
+    (keeper) that is on only when the sampled RE is 0. So with RE=0 no read word line is active
+    and the keeper holds RBL, and Data_out keeps its last value even if the array is written.
+
+array4x4 (468 T): 4 x col4x1 plus word line periphery (all LVT allowed here):
+  - Write: per word an integrated clock gate: latch transparent while Clk=0 (captures the
+    decoded write word line WWL<k>, closes at the rising edge) + NAND2(Clk, latch) + INV.
+    GCK<k> = Clk & WWL<k>(sampled at the rising edge). Only the addressed word is clocked,
+    so its 4 dff cells take Data_in at the rising edge; WE=0 -> no word line -> no clock.
+  - Read: 4 read word line registers (dff) sample the decoded read word lines RWL<k> at the
+    rising edge (Q -> RWL, QB -> RWLB, no extra inverter), 1 dff samples RE (keeper control).
+    The read word line therefore stays valid for the whole cycle, and Data_out shows the
+    addressed word tcd after the edge.
+  - Concurrent read/write of the same word: the cell is written at the edge and the read TG of
+    that word is open in the same cycle, so Data_out shows the new data (read-through, the
+    slowest path). Different addresses: the read word is not clocked, so it is unaffected.
+
+dec2to4 (36 T, RVT/svt only): WL<k> = EN & (A1A0 == k), active high.
+  2 input inverters, per output NAND3(EN, A1x, A0x) + INV.
+  Two instances in rf4x4: write decoder (A = Addr_wr, EN = WE) drives the write word lines,
+  read decoder (A = Addr_rd, EN = RE) drives the read word lines. Both decode the raw inputs
+  during the cycle (setup = 0.75 T is available), so the decoder is not in the clock-to-output
+  path; the word lines are sampled by the array at the rising edge.
+
+rf4x4: 2 x dec2to4 + array4x4.
+
+Device usage: decoder svt only; dff and array lvt (allowed by SPEC). All l=16 nm, nfin integer.
+
+2. DECODER SIZING (logical effort)
+----------------------------------
+Unit = 1 fin of gate. Measured 1-fin inverter: tphl 7.3 ps, tplh 8.4 ps (svt) -> p and n per fin are
+about equally strong, so gamma = p/n strength ratio ~ 1 is used: INV g = 1, NAND3 g = (3+1)/(1+1) = 2.
+Sizes chosen: input INV n=1/p=1 (Cin = 2), NAND3 n=1/p=1 per device (Cin = 2 per input),
+output INV n=1/p=1 (Cin = 2).
+Load per word line: one dff D input or one clock-gate latch input = transmission gate n1+p1 = 2 fins.
+Address path A -> INV -> NAND3 -> INV -> WL:
+  G = 1 * 2 * 1 = 2, B = 2 (A_B feeds 2 NAND3), H = Cload/Cin(path) = 2/2 = 1
+  F = G*B*H = 4. Optimum stage count N = log4(F) = 1; with the 3 stages needed for the logic
+  the stage effort is f = F^(1/3) = 1.59 (< 4), i.e. the path is already over-staged and any
+  upsizing only adds area. Minimum size (1 fin) is optimal.
+EN path EN -> NAND3 -> INV -> WL: G = 2, B = 1 (per branch, EN fans out to 4 NAND3: Cin(EN)=8),
+  H = 2/2 = 1, F = 2, f = 1.41 -> minimum size optimal.
+The decoder is off the critical path: it has 0.75 T setup; worst decoder delay 21.9 ps (below) fits
+inside 0.75 T = 30 ps at the minimum period of 40 ps (proved by the 40 ps run).
+Decoder area: 36 transistors, 36 fins.
+
+Truth table (active high outputs):
+  EN A1 A0 | WL3 WL2 WL1 WL0
+   0  x  x |  0   0   0   0
+   1  0  0 |  0   0   0   1
+   1  0  1 |  0   0   1   0
+   1  1  0 |  0   1   0   0
+   1  1  1 |  1   0   0   0
+
+Decoder test (tb_dec_v003.sp): codes 0 1 0 2 0 3 1 2 1 3 2 3 0 (all 12 ordered transitions
+between the four codes), then EN=0 with every code and EN toggling. Each WL loaded with a dff D input.
+Check: every output compared with the truth table over the last 20 ps of every 100 ps step.
+Result: maxerr = 6.8e-5 V, pass = 1.
+Decoder delays (input 50% -> WL 50%), 31 measured: fastest 8.5 ps (tf12_wl3, WL3 falling on EN fall),
+slowest 21.9 ps (tr7_wl2, WL2 rising on code 1->2, i.e. both address bits switching, A0 falling).
+
+3. VERIFICATION OF THE RF
+-------------------------
+Method: testbench generator with a reference model. Expected Data_out and expected content of all
+16 bit cells per cycle are PWL sources; an error node = max |actual - expected| over all outputs
+(and over all 16 cell nodes) is evaluated in a 2 ps window just before the next rising clock edge.
+.meas maxerr_dout / maxerr_cell = worst error over the whole sequence; pass = both < 0.08 V (10% VDD).
+Inputs launched 0.25 T after each rising edge, rise 17 ps / fall 22 ps on all inputs and Clk.
+Data_out load 1 fF per bit.
+
+Functional sequence (tb_rf_func_v004.sp, 35 cycles; also used for fmax):
+  - write w0=0000, w1=1111, w2=1010, w3=0101 (all-zero, all-one, alternating), read back all 4
+  - RE=0 while writing w0 (Data_out holds 0101)
+  - back-to-back write+read every cycle with different addresses (w1/w0, w2/w1, w3/w2)
+  - WE=0 with Addr_wr=0, Data_in=0000 and RE=1 -> nothing written (w0 stays 1111, read later)
+  - RE=0, WE=0 idle -> hold
+  - concurrent same address (w2 <- 1100, Data_out = 1100 in the same cycle)
+  - concurrent different address (write w1, read w3)
+  - read every word back (other words unchanged; all 16 cells checked every cycle)
+  - same address 1->0 and 0->1 read-through back to back on w0, w3
+  - RE=0 + write of the last read word -> Data_out unchanged
+  - WE=0 idle with Data_in=1111, Addr_wr=1 -> w1 unchanged
+Result at T=100 ps: maxerr_dout = 8.9e-6 V, maxerr_cell = 1.0e-4 V, pass = 1.
+
+4. DELAYS (tb_rf_delay_v005.sp, period 100 ps, 60 cycles)
+--------------------------------------------------------
+Patterns: phase A (w0=w2=1111, w1=w3=0000) and phase B (w0=w1=1111, w2=w3=0000) read in sequences
+covering every ordered address pair with all 4 bits toggling in both directions, phase C alternating
+data, read-through of every word in both directions, read after RE=0 idle.
+All delays measured from Clk 50% rising (the edge where RE / WE are sampled) to the 50% point.
+Read, RE=1 -> Data_out (tcd), 140 measurements:
+  read, Data_out rising      : 20.15 .. 20.44 ps
+  read, Data_out falling     : 20.61 .. 21.48 ps
+  read-through (same address write+read), rising : 22.83 .. 23.03 ps
+  read-through, falling                          : 25.08 .. 25.22 ps
+  FASTEST: 20.15 ps, cycle 40: read w3 (0101) after w2 (1010), Data_out[0] rising (d40b0ra3)
+  SLOWEST: 25.22 ps, cycle 54: concurrent write w3 <- 0000 and read w3, Data_out[2] falling (d54b2fa3t)
+Write, WE=1 -> bit cell node change (cell node = complement of data), 40 measurements:
+  data 0->1 : 11.97 .. 14.24 ps ; data 1->0 : 14.00 .. 16.08 ps
+  FASTEST: 11.97 ps, cycle 33 write w2 <- 1010, bit 1 rising (w33w2b1r)
+  SLOWEST: 16.08 ps, cycle 54 write w3 <- 0000, bit 3 falling (w54w3b3f)
+The spread across address and bit position is small (<1 ps for the same transition type); the data
+direction and read-through decide fastest/slowest.
+
+5. MAXIMUM CLOCK FREQUENCY
+--------------------------
+Search: full functional sequence (35 cycles) re-generated and simulated at each period, pass when
+every sampled Data_out and every bit cell is within 0.08 V of the expected value just before the
+next rising edge. Clock: 17 ps rise / 22 ps fall, 50% duty at the 50% crossings; such a clock is
+only possible for T >= 39 ps (17 + 22), so 39 ps is the floor set by the stimulus. Results for rf_v004:
+  T = 100 ps: maxerr_dout 9e-6 V,  maxerr_cell 1e-4 V   pass   (tb_rf_func_v004.sp)
+  T = 41 ps : maxerr_dout 0.035 V, maxerr_cell 0.040 V  pass   (work/tb_fmax_T41_v004.sp)
+  T = 40 ps : maxerr_dout 0.077 V, maxerr_cell 0.044 V  pass   (tb_rf_fmax_v003.sp)
+  T = 39 ps : maxerr_dout 0.167 V, maxerr_cell 0.048 V  FAIL   (work/tb_fmax_T39_v004.sp)
+  Minimum period 40 ps -> fmax = 25 GHz.
+Margin: at 40 ps the worst Data_out is within 0.077 V (9.6% VDD) of its final value at the sampling
+instant, i.e. only 0.003 V inside the 10% limit; at 39 ps (triangular clock, no flat top) it fails.
+Timing view: worst tcd at 40 ps is 25.8 ps after the Clk 50% point = 34.3 ps after the clock ramp
+start, leaving 5.7 ps to the next edge. Recommended operating period with margin: 41 ps
+(errors < 0.04 V, 2x margin to the limit).
+Hold check at the minimum period (work/probe_hold_v001.sp, T = 40 ps, inputs launched 0.25 T = 10 ps
+after the clock ramp start, i.e. 1.5 ps after the Clk 50% point). Times from Clk 50% rising:
+  array ClkB falls                         6.7 ps
+  gated word clock GCK rises               9.8 ps
+  earliest decoded read word line change  20.5 ps  -> ~14 ps hold margin at the read registers
+  earliest write word line change         21.7 ps  -> ~15 ps at the clock-gate latches (closed at Clk rise)
+  cell data input (after Data_in inverter) 22.1 ps -> ~12 ps after the word clock edge
+Hold margin grows with the period (launch at 0.25 T). Sizing note: the array Clk inverter must stay
+2/2 fins; with 1/1 the late ClkB opens a race in the read registers and the 40 ps run fails.
+Input loads: Clk ~52 fins of gate (5 read registers, 4 clock gates, 4 latches, Clk inverter);
+each Addr pin 6 fins; WE/RE 8 fins; each Data_in 2 fins. Data_out drives 1 fF.
+Search history (all with the same sequence): rf_v001 (decoders in clock path) ~75 ps; rf_v002 51 ps;
+dout 2/2 43 ps; + ICG NAND 3/2 41 ps; dout 3/3 40 ps (rf_v003, 590 fins, error 0.046 V at 40 ps
+with corrected clock); RWLB from dff QB 40 ps (rf_v004, 582 fins).
+
+6. AREA
+-------
+                transistors   fins
+  dff                16         16
+  col4x1             80         84
+  array4x4          460        510
+  dec2to4            36         36
+  rf4x4 (total)     532        582
+array4x4 = 4 col4x1 (320 T) + 4 clock gates (4 x 14 = 56 T) + Clk inverter (2) + 5 read registers (80)
+           + RE complement inverter (2).
+LVT devices: 460 (dff + array); svt: 72 (two decoders).
+rf4x4 = array4x4 + 2 dec2to4.
+Figure of merit area / f^2 = area * T^2:
+  fins: 582 * (40 ps)^2 = 931,200 fin*ps^2  (transistors: 532 * 1600 = 851,200 T*ps^2)
+  (equivalently area/f^2 with f = 25 GHz: 582 fins / (25 GHz)^2 = 931 fin*ps^2*1000)
+History: rf_v001 472 T / ~75 ps (2.66e6 T*ps^2); rf_v002 540 T / 51 ps (1.40e6);
+rf_v003 540 T / 40 ps (0.864e6); rf_v004 532 T / 40 ps (0.851e6).
+
+7. NOTES
+--------
+- The HSPICE warning "singular supplies were terminated to 1 meg resistor" comes from the
+  testbench-only expected-value / window PWL sources that are referenced only in expressions.
+- Work scripts are in work/ (gen_v00x.py netlist generator, tbgen_v00x.py rf testbench generator,
+  tbdec_v00x.py decoder tb generator, bisect/sweep scripts, all raw results res*.txt).
+- Process note: work/tbdec_v001.py was modified in place once by mistake (sed -i); its original
+  content is preserved in work/tbdec_v001.py.bak (identical to work/tbdec_v003.py).
